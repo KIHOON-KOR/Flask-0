@@ -40,18 +40,24 @@
 
 ### 🏗️ 프로젝트 구조 (예시)
 ```
-review_app/
- ├── app/
- │   ├── __init__.py       # Flask 초기화 + DB 연결
- │   ├── models.py         # Review 모델 정의
- │   ├── routes.py         # 라우트 (목록, 작성, 수정, 삭제)
- │   ├── templates/
- │   │    ├── index.html   # 리뷰 목록 & 평균 별점
- │   │    ├── new.html     # 리뷰 작성 폼
- │   │    ├── edit.html    # 리뷰 수정 폼
- │   └── static/           # CSS, JS # 여기서는 사용 x
- ├── run.py                # 실행 스크립트
- └── requirements.txt
+project/                    # 프로젝트 루트
+ ├── run.py                 # Flask 실행 스크립트 (엔트리포인트)
+ ├── requirements.txt       # 의존성 패키지 목록
+ ├── instance/              # 로컬 실행 시 생성되는 SQLite DB
+ │    └── reviews.db
+ └── app/                   # Flask 애플리케이션 코드
+      ├── __init__.py       # Flask 앱 생성 + DB 연결 + 블루프린트 등록
+      ├── config.py         # 환경 설정 (DB URL, DEBUG 옵션 등)
+      ├── models.py         # DB 모델 정의 (Review 모델)
+      ├── services/         # 서비스 계층 (비즈니스 로직)
+      │    └── review_service.py
+      ├── routes/           # 라우트 계층 (URL 처리 + 템플릿 렌더링)
+      │    └── review_routes.py
+      ├── templates/        # HTML 템플릿 (Jinja2 + Tailwind)
+      │    ├── index.html   # 리뷰 목록 + 평균 별점
+      │    ├── new.html     # 리뷰 작성 폼
+      │    └── edit.html    # 리뷰 수정 폼
+      └── static/           # 정적 파일 (CSS, JS, 이미지): 지금은 비어 있음
 ```
 
 <br/>
